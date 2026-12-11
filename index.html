@@ -614,7 +614,7 @@
 
   </main>
 
-  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.0/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.0/dist/jszip.min.js" integrity="sha384-VdUYfhT+BLweyez7WRey6poL8d9AC5eI5VhsIzR/EGpvZaEZ6ZExlzlAm1CL7n9y" crossorigin="anonymous"></script>
   <script>
     "use strict";
 
@@ -1533,8 +1533,11 @@
         if (!fragmentCanvases.length) return;
         event.preventDefault();
         const oldZoom = previewZoom;
-        const minimum = computeFitZoom() * 0.1;
-        const nextZoom = Math.min(2, Math.max(
+        const fitZoom = computeFitZoom();
+        const minimum = fitZoom * 0.1;
+        // 小圖的符合視窗倍率可能大於 200%，上限不可低於它，否則放大會變縮小。
+        const maximum = Math.max(2, fitZoom * 2);
+        const nextZoom = Math.min(maximum, Math.max(
           minimum,
           previewZoom * (event.deltaY < 0 ? 1.08 : 1 / 1.08)
         ));
